@@ -1,0 +1,3 @@
+# Preserve the bytes of the sources, verification records and manifest.
+* -text
+*.pdf binary

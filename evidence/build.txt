@@ -1,0 +1,43 @@
+2026-12-13T04:54:31+00:00  Windows-10-10.0.19045-SP0 Python 3.12.7
+Source manifest SHA256 ec98278846bf47ff7a10ae670df905cbdd74f09553e7feef2b9dad0a32d0d958
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a [library]
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c [library]
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b [library]
+proofwidgets c4919189477c3221e6a204008998b0d724f49904 [library]
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884 [library]
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02 [library]
+batteries f5d04a9c4973d401c8c92500711518f7c656f034 [library]
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0 [no library]
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b [library]
+lean --version   exit=0  0.125s
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release) SHA256(executable) f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c
+Initial project object count 0. LEAN_PATH = <obj> then listed library directories only.
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Basic.olean Ruzsa/Basic.lean   exit=0  10.390s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Counting.olean Ruzsa/Counting.lean   exit=0  13.219s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Links.olean Ruzsa/Links.lean   exit=0  14.891s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Energy.olean Ruzsa/Energy.lean   exit=0  8.062s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Support.olean Ruzsa/Support.lean   exit=0  10.797s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Moments.olean Ruzsa/Moments.lean   exit=0  10.094s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Deletion.olean Ruzsa/Deletion.lean   exit=0  9.812s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Sidon.olean Ruzsa/Sidon.lean   exit=0  10.141s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Scalar.olean Ruzsa/Scalar.lean   exit=0  16.187s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Main.olean Ruzsa/Main.lean   exit=0  10.828s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Statement.olean Ruzsa/Statement.lean   exit=0  11.422s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Threshold.olean Ruzsa/Threshold.lean   exit=0  14.797s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\RootExample.olean Ruzsa/RootExample.lean   exit=0  11.047s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Images.olean Ruzsa/Images.lean   exit=0  10.422s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Matrices.olean Ruzsa/Matrices.lean   exit=0  8.250s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Difference.olean Ruzsa/Difference.lean   exit=0  10.922s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Whole.olean Ruzsa/Whole.lean   exit=0  11.343s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Layers.olean Ruzsa/Layers.lean   exit=0  7.891s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\Asymptotic.olean Ruzsa/Asymptotic.lean   exit=0  20.281s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa\WholeLimit.olean Ruzsa/WholeLimit.lean   exit=0  11.375s
+lean -j1 -s 65536 -DwarningAsError=true -o <obj>\Ruzsa.olean Ruzsa.lean   exit=0  8.907s
+lean -j1 -s 65536 -DwarningAsError=true Audit.lean   exit=0  45.234s
+audit.txt SHA256 e6995b8b2d2eda5e640c21e2186e628b635c69d9765fad25a05edb09a40cdf01
+edges.tsv SHA256 576d6e7d62fcc51d13e538b7c6022203a890aeaa479aff296e70593cfa31bd56
+proofs.tsv SHA256 d390aab5128a60273d71bf454a3104843a6afb72f0824de194f197664f81643e
+imports.txt SHA256 fb0e700a89af1483b13c2039ea990e7731e7701180b8a059550a79859b71e593
+119 public declarations including definitions, 343 project constants, 3170 modules
+All reported axioms are in {propext, Classical.choice, Quot.sound}.
+2026-12-13T04:59:18+00:00 PASS

@@ -1,0 +1,18 @@
+build 23 successful invocations including --version and audit, 21 modules rebuilt
+replay 23 successful invocations including --version and audit, 21 modules rebuilt
+sources.sha256 identical  ec98278846bf47ff7a10ae670df905cbdd74f09553e7feef2b9dad0a32d0d958
+objects.sha256 identical  92d95c0ed2da36ab7511adab844b2b2d8bed16327e76e6f15d3329577abe2de5
+audit.txt identical  e6995b8b2d2eda5e640c21e2186e628b635c69d9765fad25a05edb09a40cdf01
+edges.tsv identical  576d6e7d62fcc51d13e538b7c6022203a890aeaa479aff296e70593cfa31bd56
+proofs.tsv identical  d390aab5128a60273d71bf454a3104843a6afb72f0824de194f197664f81643e
+imports.txt identical  fb0e700a89af1483b13c2039ea990e7731e7701180b8a059550a79859b71e593
+26 sources all file SHA256 checks passed
+21 objects all file SHA256 checks passed
+23 public definitions and 96 public theorems
+ruzsa_2008: transitive proof dependencies include energy_nonzero, links_lower, links_root, links_square, plus_step, ruzsa_explicit, small_D, sum_layers, theorem_one; no dependency on hr_liminf
+finite_set_bound: transitive proof dependencies include nonzero_step, sum_closed, theorem_one; no dependency on hr_liminf
+rounded: transitive proof dependencies include choose_plus, choose_triples, diff_step, plus_step; no dependency on hr_liminf
+energy_liminf: transitive proof dependencies include rounded, unrounded; no dependency on hr_liminf
+matrix_energy: transitive proof dependencies include intHom_injective, joint_energy; no dependency on hr_liminf
+whole_failure: transitive proof dependencies include large_insert, layer_failure, whole_limit, whole_small; no dependency on hr_liminf
+All public statements independent of hr_liminf. Same toolchain and third-party libraries in both runs.

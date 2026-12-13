@@ -1,0 +1,30 @@
+{
+  "title": "On a Conjecture of Ruzsa on Sumset Deficits",
+  "author": "Discovery Lab",
+  "manuscript_version": "1.0.0",
+  "manuscript_date": "2026-12-13",
+  "lean_project_version": "1.0.0",
+  "tag": "v1.0.0",
+  "repository": "ruzsa-sumset-deficits",
+  "manuscript": "paper/ruzsa-sumset-deficits.pdf",
+  "pages": 5,
+  "source": "paper/main.tex",
+  "bibliography": "paper/references.bib",
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "statement": "Ruzsa.ruzsa_2008",
+  "theorem_map": "STATUS.md",
+  "licenses": {
+    "paper_and_documentation": "CC-BY-4.0",
+    "code_and_configuration": "Apache-2.0"
+  },
+  "sha256": {
+    "paper/ruzsa-sumset-deficits.pdf": "52a83f6badbbc1ddf5d10d01e95352a796e5221d0de8ce59126708ab4f676bc7",
+    "paper/main.tex": "f693ccf9a05a9bf6c969537669b836d39e70c11b2246db07dd46131ae63ea247",
+    "paper/references.bib": "0e57d3c58add7dac217a24d76bfdbaf07ecaa3b50282d7f3bb8eab6a7ee89ca2",
+    "evidence/sources.sha256": "ec98278846bf47ff7a10ae670df905cbdd74f09553e7feef2b9dad0a32d0d958",
+    "evidence/audit.txt": "e6995b8b2d2eda5e640c21e2186e628b635c69d9765fad25a05edb09a40cdf01",
+    "lake-manifest.json": "299471bc1087a8c9639f1c8a896848bd1961e855de1359b60b881660b0819597",
+    "lean-toolchain": "f28855f24b5253d7e8949f38027066a06cdde238520086d421ba7ad24c27a691"
+  }
+}

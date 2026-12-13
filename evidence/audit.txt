@@ -1,0 +1,455 @@
+Ruzsa.layers_eventually {k : ℕ → ℕ} {V p m : ℕ → ℝ} (hk : Filter.Tendsto k Filter.atTop Filter.atTop)
+  (ho : V =o[Filter.atTop] fun n => ↑(k n) ^ 2) (hv : ∀ (n : ℕ), 0 < V n)
+  (hl :
+    ∀ (n : ℕ),
+      ∑ j ∈ Finset.Icc 2 (k n), √(max (↑j ^ 3 / V n - 3 * ↑j + 2) 0) ≤ p n ∧
+        ∑ j ∈ Finset.Icc 2 (k n), 2 * √(max (↑j ^ 3 / V n - 2 * ↑j) 0) ≤ m n)
+  (ε : ℝ) (he : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 2 / 5 - ε ≤ p n * √(V n) / ↑(k n) ^ (5 / 2) ∧ 4 / 5 - ε ≤ m n * √(V n) / ↑(k n) ^ (5 / 2)
+'Ruzsa.layers_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.layer_failure {k : ℕ → ℕ} {V p m : ℕ → ℝ} (hk : Filter.Tendsto k Filter.atTop Filter.atTop)
+  (ho : V =o[Filter.atTop] fun n => ↑(k n) ^ 2) (hv : ∀ (n : ℕ), 0 < V n) (hp : ∀ (n : ℕ), 0 ≤ p n)
+  (hm : ∀ (n : ℕ), 0 ≤ m n)
+  (ht : Filter.Tendsto (fun n => (p n + m n) * √(V n) / ↑(k n) ^ (5 / 2)) Filter.atTop (nhds 0)) :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    p n < ∑ j ∈ Finset.Icc 2 (k n), √(max (↑j ^ 3 / V n - 3 * ↑j + 2) 0) ∧
+      m n < ∑ j ∈ Finset.Icc 2 (k n), 2 * √(max (↑j ^ 3 / V n - 2 * ↑j) 0)
+'Ruzsa.layer_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_liminf.{u_1} {V : ℕ → ℝ} {G : ℕ → Type u_1} [(n : ℕ) → AddCommGroup (G n)] [(n : ℕ) → DecidableEq (G n)]
+  {A : (n : ℕ) → Finset (G n)} (ha : ∀ (n : ℕ), (A n).Nonempty) (hv : ∀ (n : ℕ), Ruzsa.EnergyBound (A n) (V n))
+  (hk : Filter.Tendsto (fun n => (A n).card) Filter.atTop Filter.atTop)
+  (ho : V =o[Filter.atTop] fun n => ↑(A n).card ^ 2) :
+  ↑(2 / 5) ≤ Filter.liminf (fun n => ↑(Ruzsa.plus (A n) * √(V n) / ↑(A n).card ^ (5 / 2))) Filter.atTop ∧
+    ↑(4 / 5) ≤ Filter.liminf (fun n => ↑(Ruzsa.minus (A n) * √(V n) / ↑(A n).card ^ (5 / 2))) Filter.atTop
+'Ruzsa.energy_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.small_difference_liminf.{u_1} {G : ℕ → Type u_1} [(n : ℕ) → AddCommGroup (G n)] [(n : ℕ) → DecidableEq (G n)]
+  {A : (n : ℕ) → Finset (G n)} (ha : ∀ (n : ℕ), (A n).Nonempty)
+  (hk : Filter.Tendsto (fun n => (A n).card) Filter.atTop Filter.atTop)
+  (ho : (fun n => ↑(Ruzsa.diffs (A n)).card) =o[Filter.atTop] fun n => ↑(A n).card ^ 2) :
+  ↑(4 / 25) ≤
+    Filter.liminf (fun n => ↑(↑(Ruzsa.diffs (A n)).card * Ruzsa.plus (A n) ^ 2 / ↑(A n).card ^ 5)) Filter.atTop
+'Ruzsa.small_difference_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.small_sum_liminf.{u_1} {G : ℕ → Type u_1} [(n : ℕ) → AddCommGroup (G n)] [(n : ℕ) → DecidableEq (G n)]
+  {A : (n : ℕ) → Finset (G n)} (ha : ∀ (n : ℕ), (A n).Nonempty)
+  (hk : Filter.Tendsto (fun n => (A n).card) Filter.atTop Filter.atTop)
+  (ho : (fun n => ↑(Ruzsa.sums (A n)).card) =o[Filter.atTop] fun n => ↑(A n).card ^ 2) :
+  ↑(16 / 25) ≤
+    Filter.liminf (fun n => ↑(↑(Ruzsa.sums (A n)).card * Ruzsa.minus (A n) ^ 2 / ↑(A n).card ^ 5)) Filter.atTop
+'Ruzsa.small_sum_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.hr_liminf {k : ℕ → ℕ} {V : ℕ → ℝ} (f : ℕ → ℕ → ℝ) (hk : Filter.Tendsto k Filter.atTop Filter.atTop)
+  (ho : V =o[Filter.atTop] fun n => ↑(k n) ^ 2) (hv : ∀ (n : ℕ), 0 < V n)
+  (h₀ : ∀ (n j : ℕ), j ∈ Finset.Icc 1 (k n) → 0 ≤ f n j)
+  (hr : ∀ (n j : ℕ), j ∈ Finset.Icc 2 (k n) → 2 * V n < ↑j ^ 2 → √(↑j ^ 3 / V n - 2 * ↑j) ≤ f n j - f n (j - 1)) :
+  ↑(2 / 5) ≤ Filter.liminf (fun n => ↑(f n (k n) * √(V n) / ↑(k n) ^ (5 / 2))) Filter.atTop
+'Ruzsa.hr_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.sums.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] B => Finset.image (fun p => p.1 + p.2) (B ×ˢ B)
+'Ruzsa.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.diffs.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] B => Finset.image (fun p => p.1 - p.2) (B ×ˢ B)
+'Ruzsa.diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.plus.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → ℝ :=
+fun {G} [AddCommGroup G] [DecidableEq G] B => ↑B.card * (↑B.card + 1) / 2 - ↑(Ruzsa.sums B).card
+'Ruzsa.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.minus.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → ℝ :=
+fun {G} [AddCommGroup G] [DecidableEq G] B => ↑B.card * (↑B.card - 1) + 1 - ↑(Ruzsa.diffs B).card
+'Ruzsa.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.N.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] B x => {v ∈ B | x + v ∈ Ruzsa.sums (B.erase x)}
+'Ruzsa.N' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.q.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → ℕ :=
+fun {G} [AddCommGroup G] [DecidableEq G] B x => (Ruzsa.N B x).card
+'Ruzsa.q' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.r.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → ℕ :=
+fun {G} [AddCommGroup G] [DecidableEq G] B d => {w ∈ B | w + d ∈ B}.card
+'Ruzsa.r' depends on axioms: [propext, Quot.sound]
+def Ruzsa.triples.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → ℕ :=
+fun {G} [AddCommGroup G] [DecidableEq G] B x => {p ∈ B ×ˢ B | p.1 + p.2 - x ∈ B}.card
+'Ruzsa.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.energy.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → ℝ :=
+fun {G} [AddCommGroup G] [DecidableEq G] B => ∑ d ∈ Ruzsa.diffs B, ↑(Ruzsa.r B d) ^ 2
+'Ruzsa.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.EnergyBound.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → ℝ → Prop :=
+fun {G} [AddCommGroup G] [DecidableEq G] A V => 0 < V ∧ ∀ B ⊆ A, B.Nonempty → ↑B.card ^ 4 / V ≤ Ruzsa.energy B
+'Ruzsa.EnergyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.mem_sums.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} {z : G} :
+  z ∈ Ruzsa.sums A ↔ ∃ a ∈ A, ∃ b ∈ A, a + b = z
+'Ruzsa.mem_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.mem_diffs.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} {z : G} :
+  z ∈ Ruzsa.diffs A ↔ ∃ a ∈ A, ∃ b ∈ A, a - b = z
+'Ruzsa.mem_diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.partner_iff.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x v : G} :
+  v ∈ Ruzsa.N B x ↔ v ∈ B ∧ ∃ a ∈ B, ∃ b ∈ B, a + b = x + v ∧ ¬(a = x ∧ b = v ∨ a = v ∧ b = x)
+'Ruzsa.partner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.N_symm.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x v : G} (hx : x ∈ B)
+  (hv : v ∈ Ruzsa.N B x) : x ∈ Ruzsa.N B v
+'Ruzsa.N_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.sum_r_mul.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) (f : G → ℝ) :
+  ∑ d ∈ Ruzsa.diffs B, ↑(Ruzsa.r B d) * f d = ∑ x ∈ B, ∑ y ∈ B, f (y - x)
+'Ruzsa.sum_r_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.plus_step.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x : G} (hx : x ∈ B) :
+  Ruzsa.plus B - Ruzsa.plus (B.erase x) = ↑(Ruzsa.q B x)
+'Ruzsa.plus_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.plus_singleton.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (x : G) : Ruzsa.plus {x} = 0
+'Ruzsa.plus_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.minus_singleton.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (x : G) : Ruzsa.minus {x} = 0
+'Ruzsa.minus_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.plus_integral.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) : ∃ n, Ruzsa.plus B = ↑n
+'Ruzsa.plus_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.plus_nonneg.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) : 0 ≤ Ruzsa.plus B
+'Ruzsa.plus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.layers.{u_1} {G : Type u_1} [DecidableEq G] {A : Finset G} (hA : A.Nonempty) (F : Finset G → ℝ) (g : ℕ → ℝ)
+  (base : ∀ (x : G), F {x} = 0) (step : ∀ B ⊆ A, 2 ≤ B.card → ∃ x ∈ B, g B.card ≤ F B - F (B.erase x)) :
+  ∑ j ∈ Finset.Icc 2 A.card, g j ≤ F A
+'Ruzsa.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.retained.{u_1} : {G : Type u_1} →
+  [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] C x => Finset.image (fun a => x - a) C ∩ Ruzsa.diffs C
+'Ruzsa.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.overlap.{u_1} : {G : Type u_1} → [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] C x =>
+  (Finset.image (fun a => x - a) C ∩ Finset.image (fun b => b - x) C) \ Ruzsa.diffs C
+'Ruzsa.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diff_lost.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {C : Finset G} (hne : C.Nonempty) (x : G) :
+  (Ruzsa.diffs (insert x C)).card + 2 * (Ruzsa.retained C x).card + (Ruzsa.overlap C x).card =
+    (Ruzsa.diffs C).card + 2 * C.card
+'Ruzsa.diff_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diff_exact.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x : G} (hx : x ∈ B)
+  (hj : 2 ≤ B.card) :
+  Ruzsa.minus B - Ruzsa.minus (B.erase x) =
+    2 * ↑(Ruzsa.retained (B.erase x) x).card + ↑(Ruzsa.overlap (B.erase x) x).card
+'Ruzsa.diff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diff_integral.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x : G} (hx : x ∈ B)
+  (hj : 2 ≤ B.card) : ∃ n, Ruzsa.minus B - Ruzsa.minus (B.erase x) = ↑n
+'Ruzsa.diff_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.triples_le.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x : G} (hx : x ∈ B) :
+  ↑(Ruzsa.triples B x) ≤
+    2 * ↑B.card - 1 + ↑(Ruzsa.retained (B.erase x) x).card ^ 2 + ↑(Ruzsa.overlap (B.erase x) x).card
+'Ruzsa.triples_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diff_step.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x : G} (hx : x ∈ B)
+  (hj : 2 ≤ B.card) : 2 * √(max (↑(Ruzsa.triples B x) - 2 * ↑B.card) 0) ≤ Ruzsa.minus B - Ruzsa.minus (B.erase x)
+'Ruzsa.diff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.cauchy.{u_1} {α : Type u_1} (s : Finset α) (f : α → ℝ) : (∑ x ∈ s, f x) ^ 2 ≤ ↑s.card * ∑ x ∈ s, f x ^ 2
+'Ruzsa.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.fiber_mass.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] (s : Finset α) (f : α → β) (g : β → ℝ) :
+  ∑ y ∈ Finset.image f s, ↑{a ∈ s | f a = y}.card * g y = ∑ a ∈ s, g (f a)
+'Ruzsa.fiber_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.fiber_sq.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] (s : Finset α) (f : α → β) :
+  ∑ y ∈ Finset.image f s, ↑{a ∈ s | f a = y}.card ^ 2 = ∑ a ∈ s, ∑ b ∈ s, if f b = f a then 1 else 0
+'Ruzsa.fiber_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.image_bound.{u_1, u_2} {α : Type u_1} {β : Type u_2} [DecidableEq β] (s : Finset α) (f : α → β) :
+  ↑s.card ^ 2 ≤ ↑(Finset.image f s).card * ∑ a ∈ s, ∑ b ∈ s, if f b = f a then 1 else 0
+'Ruzsa.image_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_triples.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) :
+  Ruzsa.energy B = ∑ x ∈ B, ↑(Ruzsa.triples B x)
+'Ruzsa.energy_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_quad.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) :
+  Ruzsa.energy B = ∑ p ∈ B ×ˢ B, ∑ t ∈ B ×ˢ B, if t.1 + t.2 = p.1 + p.2 then 1 else 0
+'Ruzsa.energy_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_sums.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) :
+  Ruzsa.energy B = ∑ y ∈ Ruzsa.sums B, ↑{p ∈ B ×ˢ B | p.1 + p.2 = y}.card ^ 2
+'Ruzsa.energy_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_nonneg.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) : 0 ≤ Ruzsa.energy B
+'Ruzsa.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.zero_mem.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  0 ∈ Ruzsa.diffs B
+'Ruzsa.zero_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.size_le_D.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  A.card ≤ (Ruzsa.diffs A).card
+'Ruzsa.size_le_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.r_zero.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) : Ruzsa.r B 0 = B.card
+'Ruzsa.r_zero' depends on axioms: [propext, Quot.sound]
+Ruzsa.r_total.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) :
+  ∑ d ∈ Ruzsa.diffs B, ↑(Ruzsa.r B d) = ↑B.card ^ 2
+'Ruzsa.r_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.r_off.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  ∑ d ∈ (Ruzsa.diffs B).erase 0, ↑(Ruzsa.r B d) = ↑B.card * (↑B.card - 1)
+'Ruzsa.r_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_off.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  ∑ d ∈ (Ruzsa.diffs B).erase 0, ↑(Ruzsa.r B d) ^ 2 = Ruzsa.energy B - ↑B.card ^ 2
+'Ruzsa.energy_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diffs_mono.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B A : Finset G} (hs : B ⊆ A) :
+  Ruzsa.diffs B ⊆ Ruzsa.diffs A
+'Ruzsa.diffs_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.sums_mono.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B A : Finset G} (hs : B ⊆ A) :
+  Ruzsa.sums B ⊆ Ruzsa.sums A
+'Ruzsa.sums_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.joint.{u_1, u_2} : {G : Type u_1} →
+  {H : Type u_2} →
+    [inst : AddCommGroup G] →
+      [inst_1 : AddCommGroup H] → [inst_2 : DecidableEq H] → (G →+ H) → (G →+ H) → Finset G → Finset H :=
+fun {G} {H} [AddCommGroup G] [AddCommGroup H] [DecidableEq H] P Q X => Finset.image (fun p => P p.1 + Q p.2) (X ×ˢ X)
+'Ruzsa.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.joint_collisions.{u_1, u_2} {G : Type u_1} {H : Type u_2} [AddCommGroup G] [AddCommGroup H] [DecidableEq G]
+  [DecidableEq H] (P Q : G →+ H) (X : Finset G) :
+  (∑ p ∈ X ×ˢ X, ∑ t ∈ X ×ˢ X, if P t.1 + Q t.2 = P p.1 + Q p.2 then 1 else 0) =
+    ∑ d ∈ Ruzsa.diffs X, ↑(Ruzsa.r X d) * ∑ e ∈ Ruzsa.diffs X, ↑(Ruzsa.r X e) * if P d = -Q e then 1 else 0
+'Ruzsa.joint_collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.joint_bound.{u_1, u_2} {G : Type u_1} {H : Type u_2} [AddCommGroup G] [AddCommGroup H] [DecidableEq G]
+  [DecidableEq H] (P Q : G →+ H) (hP : Function.Injective ⇑P) (hQ : Function.Injective ⇑Q) (X : Finset G) :
+  ↑X.card ^ 4 ≤ ↑(Ruzsa.joint P Q X).card * Ruzsa.energy X
+'Ruzsa.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.box.{u_1} : {G : Type u_1} → (n : ℕ) → Finset G → Finset (Fin n → G) :=
+fun {G} n B => Fintype.piFinset fun x => B
+'Ruzsa.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diffs_box.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (n : ℕ) (B : Finset G) :
+  Ruzsa.diffs (Ruzsa.box n B) = Ruzsa.box n (Ruzsa.diffs B)
+'Ruzsa.diffs_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.r_box.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (n : ℕ) (B : Finset G) (z : Fin n → G) :
+  Ruzsa.r (Ruzsa.box n B) z = ∏ i, Ruzsa.r B (z i)
+'Ruzsa.r_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_box.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (n : ℕ) (B : Finset G) :
+  Ruzsa.energy (Ruzsa.box n B) = Ruzsa.energy B ^ n
+'Ruzsa.energy_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.joint_energy.{u_1, u_2} {G : Type u_1} {H : Type u_2} [AddCommGroup G] [AddCommGroup H] [DecidableEq G]
+  [DecidableEq H] {n : ℕ} (hn : 1 ≤ n) (P Q : (Fin n → G) →+ H) (hP : Function.Injective ⇑P)
+  (hQ : Function.Injective ⇑Q) {A : Finset G} (hA : A.Nonempty) :
+  Ruzsa.EnergyBound A (↑(Ruzsa.joint P Q (Ruzsa.box n A)).card ^ (↑n)⁻¹)
+'Ruzsa.joint_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.rounded.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} {V : ℝ} (ha : A.Nonempty)
+  (hv : Ruzsa.EnergyBound A V) :
+  ∑ j ∈ Finset.Icc 2 A.card, ↑⌈√(max (↑j ^ 3 / V - 3 * ↑j + 2) 0)⌉₊ ≤ Ruzsa.plus A ∧
+    ∑ j ∈ Finset.Icc 2 A.card, ↑⌈2 * √(max (↑j ^ 3 / V - 2 * ↑j) 0)⌉₊ ≤ Ruzsa.minus A
+'Ruzsa.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.unrounded.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} {V : ℝ} (ha : A.Nonempty)
+  (hv : Ruzsa.EnergyBound A V) :
+  ∑ j ∈ Finset.Icc 2 A.card, √(max (↑j ^ 3 / V - 3 * ↑j + 2) 0) ≤ Ruzsa.plus A ∧
+    ∑ j ∈ Finset.Icc 2 A.card, 2 * √(max (↑j ^ 3 / V - 2 * ↑j) 0) ≤ Ruzsa.minus A
+'Ruzsa.unrounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.companion.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  4 * max (↑A.card ^ 2 - 2 * ↑(Ruzsa.sums A).card) 0 ^ 3 / (9 * ↑A.card) ≤ ↑(Ruzsa.sums A).card * Ruzsa.minus A ^ 2
+'Ruzsa.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.link.{u_1} : {G : Type u_1} →
+  [inst : AddCommGroup G] → [inst : DecidableEq G] → Finset G → G → G → Finset G :=
+fun {G} [AddCommGroup G] [DecidableEq G] B x y => {w ∈ B.erase x | w + (y - x) ∈ B}
+'Ruzsa.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.links_edge.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x y w : G} (hy : y ∈ B.erase x)
+  (hw : w ∈ Ruzsa.link B x y) : ↑(Ruzsa.link B x y).card - 1 ≤ ↑(Ruzsa.N B w ∩ Ruzsa.N B x).card
+'Ruzsa.links_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.links_root.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} {x : G} (hx : x ∈ B) :
+  ∑ y ∈ B.erase x, max (↑(Ruzsa.r B (y - x)) - 2) 0 ≤ ∑ v ∈ Ruzsa.N B x, (↑(Ruzsa.q B v) - 1)
+'Ruzsa.links_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.links_square.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (B : Finset G) :
+  ∑ d ∈ (Ruzsa.diffs B).erase 0, ↑(Ruzsa.r B d) * max (↑(Ruzsa.r B d) - 2) 0 ≤
+    ∑ x ∈ B, ↑(Ruzsa.q B x) * (↑(Ruzsa.q B x) - 1)
+'Ruzsa.links_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.sum_layers.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  ∑ j ∈ Finset.Icc 2 A.card, √((↑j - 1) * max (↑j * (↑j - 1) - 2 * (↑(Ruzsa.diffs A).card - 1)) 0) ≤
+    √(↑(Ruzsa.diffs A).card - 1) * Ruzsa.plus A
+'Ruzsa.sum_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.theorem_one.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (hk : 2 ≤ A.card) :
+  max (↑A.card * (↑A.card - 1) - 2 * (↑(Ruzsa.diffs A).card - 1)) 0 ^ 3 / (9 * (↑A.card - 1)) ≤
+    (↑(Ruzsa.diffs A).card - 1) * Ruzsa.plus A ^ 2
+'Ruzsa.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.small_D.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty)
+  (hs : ↑(Ruzsa.diffs A).card ≤ ↑A.card ^ 2 / 64) : 13 * ↑A.card ^ 5 / 512 ≤ ↑(Ruzsa.diffs A).card * Ruzsa.plus A ^ 2
+'Ruzsa.small_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.fixed_theta.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) {θ : ℝ}
+  (ht : θ < 1 / 2) (hs : ↑(Ruzsa.diffs A).card ≤ θ * ↑A.card ^ 2) :
+  min ((1 / 2 - θ) ^ 3 / 9) ((1 / 2 - θ) ^ 4) * ↑A.card ^ 5 ≤ ↑(Ruzsa.diffs A).card * Ruzsa.plus A ^ 2
+'Ruzsa.fixed_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.ruzsa_explicit.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] (A : Finset G)
+  (hs : ↑(Ruzsa.diffs A).card < 1 / 64 * ↑A.card ^ 2) : 1 / 64 * ↑A.card ^ 5 ≤ ↑(Ruzsa.diffs A).card * Ruzsa.plus A ^ 2
+'Ruzsa.ruzsa_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.conjecture_4_1.{u_2} :
+  ∃ c,
+    0 < c ∧
+      ∀ (H : Type u_2) [inst : AddCommGroup H] [inst_1 : DecidableEq H] (B : Finset H),
+        ↑(Ruzsa.diffs B).card < c * ↑B.card ^ 2 → c * ↑B.card ^ 5 ≤ ↑(Ruzsa.diffs B).card * Ruzsa.plus B ^ 2
+'Ruzsa.conjecture_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.theta_bound.{u_2} {θ : ℝ} (ht : θ < 1 / 2) :
+  ∃ c,
+    0 < c ∧
+      ∀ (H : Type u_2) [inst : AddCommGroup H] [inst_1 : DecidableEq H] (B : Finset H),
+        B.Nonempty →
+          ↑(Ruzsa.diffs B).card ≤ θ * ↑B.card ^ 2 → c * ↑B.card ^ 5 ≤ ↑(Ruzsa.diffs B).card * Ruzsa.plus B ^ 2
+'Ruzsa.theta_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.intHom : {n : ℕ} → Matrix (Fin n) (Fin n) ℤ → (Fin n → ℤ) →+ Fin n → ℤ :=
+fun {n} M => { toFun := M.mulVec, map_zero' := ⋯, map_add' := ⋯ }
+'Ruzsa.intHom' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.intHom_injective {n : ℕ} {M : Matrix (Fin n) (Fin n) ℤ} (hM : M.det ≠ 0) : Function.Injective ⇑(Ruzsa.intHom M)
+'Ruzsa.intHom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.matrix_energy {n : ℕ} (hn : 1 ≤ n) (M N : Matrix (Fin n) (Fin n) ℤ) (hM : M.det ≠ 0) (hN : N.det ≠ 0)
+  {A : Finset ℤ} (hA : A.Nonempty) :
+  Ruzsa.EnergyBound A (↑(Ruzsa.joint (Ruzsa.intHom M) (Ruzsa.intHom N) (Ruzsa.box n A)).card ^ (↑n)⁻¹)
+'Ruzsa.matrix_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.links_lower.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  Ruzsa.energy B - 3 * ↑B.card ^ 2 + 2 * ↑B.card ≤
+    ∑ d ∈ (Ruzsa.diffs B).erase 0, ↑(Ruzsa.r B d) * max (↑(Ruzsa.r B d) - 2) 0
+'Ruzsa.links_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.links_energy.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  Ruzsa.energy B - 3 * ↑B.card ^ 2 + 2 * ↑B.card ≤ ∑ x ∈ B, ↑(Ruzsa.q B x) * (↑(Ruzsa.q B x) - 1)
+'Ruzsa.links_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.choose_plus.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  ∃ x ∈ B, Ruzsa.energy B - 3 * ↑B.card ^ 2 + 2 * ↑B.card ≤ ↑B.card * ↑(Ruzsa.q B x) ^ 2
+'Ruzsa.choose_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.choose_triples.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (hb : B.Nonempty) :
+  ∃ x ∈ B, Ruzsa.energy B ≤ ↑B.card * ↑(Ruzsa.triples B x)
+'Ruzsa.choose_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.nonzero_step.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A B : Finset G} (hs : B ⊆ A)
+  (hj : 2 ≤ B.card) :
+  ∃ x ∈ B,
+    (↑B.card - 1) * max (↑B.card * (↑B.card - 1) - 2 * (↑(Ruzsa.diffs A).card - 1)) 0 ≤
+      (↑(Ruzsa.diffs A).card - 1) * ↑(Ruzsa.q B x) ^ 2
+'Ruzsa.nonzero_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.rootExample : ℤ → Finset ℤ :=
+fun m => insert 0 (insert (3 * m - 2) (insert (3 * m - 1) (Finset.Icc m (2 * m - 1))))
+'Ruzsa.rootExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.middlePairs : ℤ → ℤ → Finset (ℤ × ℤ) :=
+fun m t => {p ∈ Finset.Icc m (2 * m - 1) ×ˢ Finset.Icc m (2 * m - 1) | p.1 + p.2 = t}
+'Ruzsa.middlePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.root_counterexample (m : ℤ) (hm : 8 ≤ m) :
+  let B := Ruzsa.rootExample m;
+  0 ∈ B ∧
+    ↑B.card = m + 3 ∧
+      Ruzsa.N B 0 = {3 * m - 2, 3 * m - 1} ∧
+        Ruzsa.q B 0 = 2 ∧
+          ↑(Ruzsa.middlePairs m (3 * m - 2)).card = m - 1 ∧
+            ↑(Ruzsa.middlePairs m (3 * m - 1)).card = m ∧
+              ↑(Ruzsa.triples B 0) - 3 * ↑B.card + 2 = m - 3 ∧
+                ↑(Ruzsa.q B 0) ^ 2 < ↑(Ruzsa.triples B 0) - 3 * ↑B.card + 2
+'Ruzsa.root_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.layer_sum (k : ℕ) (hk : 1 ≤ k) (P f : ℕ → ℝ) (step : ∀ j ∈ Finset.Icc 2 k, P j - P (j - 1) ≤ f j) :
+  P k - P 1 ≤ ∑ j ∈ Finset.Icc 2 k, f j
+'Ruzsa.layer_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.sum_closed (k : ℕ) (hk : 2 ≤ k) (h Δ : ℝ) (hh : 0 ≤ h)
+  (hl : ∑ j ∈ Finset.Icc 2 k, √((↑j - 1) * max (↑j * (↑j - 1) - 2 * h) 0) ≤ √h * Δ) :
+  max (↑k * (↑k - 1) - 2 * h) 0 ^ 3 / (9 * (↑k - 1)) ≤ h * Δ ^ 2
+'Ruzsa.sum_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.small_closed (k : ℕ) (hk : 2 ≤ k) (D Δ : ℝ) (hD : ↑k ≤ D) (hs : D ≤ ↑k ^ 2 / 64)
+  (hc : max (↑k * (↑k - 1) - 2 * (D - 1)) 0 ^ 3 / (9 * (↑k - 1)) ≤ (D - 1) * Δ ^ 2) : 13 * ↑k ^ 5 / 512 ≤ D * Δ ^ 2
+'Ruzsa.small_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.theta_closed (k : ℕ) (hk : 2 ≤ k) (D Δ θ : ℝ) (ht : θ < 1 / 2) (hD : ↑k ≤ D) (hΔ : 1 ≤ Δ) (hs : D ≤ θ * ↑k ^ 2)
+  (hc : max (↑k * (↑k - 1) - 2 * (D - 1)) 0 ^ 3 / (9 * (↑k - 1)) ≤ (D - 1) * Δ ^ 2) :
+  min ((1 / 2 - θ) ^ 3 / 9) ((1 / 2 - θ) ^ 4) * ↑k ^ 5 ≤ D * Δ ^ 2
+'Ruzsa.theta_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.diff_closed (k : ℕ) (hk : 1 ≤ k) (S Δ : ℝ) (hS : 1 ≤ S)
+  (hl : ∑ j ∈ Finset.Icc 2 k, 2 * √(max (↑j ^ 3 / S - 2 * ↑j) 0) ≤ Δ) :
+  4 * max (↑k ^ 2 - 2 * S) 0 ^ 3 / (9 * ↑k) ≤ S * Δ ^ 2
+'Ruzsa.diff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.sidon.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty)
+  (hz : Ruzsa.plus A = 0) : Ruzsa.minus A = 0
+'Ruzsa.sidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.plus_ge_one.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty)
+  (hd : ↑(Ruzsa.diffs A).card < ↑A.card ^ 2 / 2) : 1 ≤ Ruzsa.plus A
+'Ruzsa.plus_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.finite_set_bound.{u_1} {G : Type u_1} [AddCommGroup G] {A : Set G} (h : A.Finite) (hk : 2 ≤ A.ncard) :
+  let k := ↑A.ncard;
+  let D := ↑(A - A).ncard;
+  let S := ↑(A + A).ncard;
+  max (k * (k - 1) - 2 * (D - 1)) 0 ^ 3 / (9 * (k - 1)) ≤ (D - 1) * (k * (k + 1) / 2 - S) ^ 2
+'Ruzsa.finite_set_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.ruzsa_2008.{u_2} :
+  ∃ c,
+    c = 1 / 64 ∧
+      0 < c ∧
+        ∀ (H : Type u_2) [inst : AddCommGroup H] (B : Set H),
+          B.Finite →
+            let k := ↑B.ncard;
+            let D := ↑(B - B).ncard;
+            let S := ↑(B + B).ncard;
+            D < c * k ^ 2 → c * k ^ 5 ≤ D * (k * (k + 1) / 2 - S) ^ 2
+'Ruzsa.ruzsa_2008' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.max_growth.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {B : Finset G} (ha : B.Nonempty) :
+  ↑B.card ^ (5 / 3) / 64 ≤ max (↑(Ruzsa.diffs B).card) (Ruzsa.plus B)
+'Ruzsa.max_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.support_S.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  1 ≤ (Ruzsa.sums A).card
+'Ruzsa.support_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_S.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  Ruzsa.EnergyBound A ↑(Ruzsa.sums A).card
+'Ruzsa.energy_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_D.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  Ruzsa.EnergyBound A ↑(Ruzsa.diffs A).card
+'Ruzsa.energy_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_min.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  Ruzsa.EnergyBound A (min ↑(Ruzsa.sums A).card ↑(Ruzsa.diffs A).card)
+'Ruzsa.energy_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_nonzero.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A B : Finset G} (hs : B ⊆ A)
+  (hb : B.Nonempty) : (↑B.card * (↑B.card - 1)) ^ 2 ≤ (↑(Ruzsa.diffs A).card - 1) * (Ruzsa.energy B - ↑B.card ^ 2)
+'Ruzsa.energy_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.symmetricExample : ℕ → Finset ℤ :=
+fun t => Nat.rec {-3, -1, 1, 3} (fun n A => insert (10 ^ (n + 1)) (insert (-10 ^ (n + 1)) A)) t
+'Ruzsa.symmetricExample' depends on axioms: [propext, Quot.sound]
+Ruzsa.symmetric_counts (n : ℕ) :
+  let A := Ruzsa.symmetricExample n;
+  A.card = 2 * (n + 2) ∧
+    Ruzsa.diffs A = Ruzsa.sums A ∧ ↑(Ruzsa.diffs A).card = ↑A.card ^ 2 / 2 - 1 ∧ Ruzsa.plus A = ↑A.card / 2 + 1
+'Ruzsa.symmetric_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.symmetric_limit :
+  Filter.Tendsto
+    (fun n =>
+      let A := Ruzsa.symmetricExample n;
+      ↑(Ruzsa.diffs A).card * Ruzsa.plus A ^ 2 / ↑A.card ^ 5)
+    Filter.atTop (nhds 0)
+'Ruzsa.symmetric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.half_counterexample (c : ℝ) (hc : 0 < c) (M : ℕ) :
+  ∃ A,
+    A.Nonempty ∧
+      M ≤ A.card ∧ ↑(Ruzsa.diffs A).card < ↑A.card ^ 2 / 2 ∧ ↑(Ruzsa.diffs A).card * Ruzsa.plus A ^ 2 < c * ↑A.card ^ 5
+'Ruzsa.half_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.large_insert {C : Finset ℤ} (hC : C.Nonempty) {x : ℤ} (h : ∀ a ∈ C, 0 < a ∧ 3 * a < x) :
+  Ruzsa.plus (insert x C) = Ruzsa.plus C ∧ Ruzsa.minus (insert x C) = Ruzsa.minus C
+'Ruzsa.large_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.interval_extend (m k : ℕ) (hm : 1 ≤ m) (hk : m ≤ k) :
+  ∃ A,
+    A.card = k ∧
+      Finset.Icc 1 ↑m ⊆ A ∧ Ruzsa.plus A = Ruzsa.plus (Finset.Icc 1 ↑m) ∧ Ruzsa.minus A = Ruzsa.minus (Finset.Icc 1 ↑m)
+'Ruzsa.interval_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.energy_mono.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A B : Finset G} (hs : B ⊆ A) :
+  Ruzsa.energy B ≤ Ruzsa.energy A
+'Ruzsa.energy_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.interval_energy {m : ℕ} (hm : 1 ≤ m) {A : Finset ℤ} (hs : Finset.Icc 1 ↑m ⊆ A) :
+  ↑m ^ 4 / (2 * ↑m - 1) ≤ Ruzsa.energy A
+'Ruzsa.interval_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.interval_family (m k : ℕ) (hm : 1 ≤ m) (hk : m ≤ k) :
+  ∃ A,
+    A.card = k ∧
+      Ruzsa.plus A + Ruzsa.minus A ≤ 2 * ↑m ^ 2 ∧
+        ↑m ^ 3 ≤ 2 * Ruzsa.energy A ∧
+          Finset.Icc 1 ↑m ⊆ A ∧
+            Ruzsa.plus A = Ruzsa.plus (Finset.Icc 1 ↑m) ∧ Ruzsa.minus A = Ruzsa.minus (Finset.Icc 1 ↑m)
+'Ruzsa.interval_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.seed : ℕ → ℕ :=
+fun k => ⌊↑k ^ (3 / 4)⌋₊
+'Ruzsa.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.wholeA : ℕ → Finset ℤ :=
+fun n =>
+  let h := ⋯;
+  ⋯.choose
+'Ruzsa.wholeA' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.wholeV : ℕ → ℝ :=
+fun n => ↑(n + 1) ^ 4 / Ruzsa.energy (Ruzsa.wholeA n)
+'Ruzsa.wholeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.whole_spec (n : ℕ) :
+  let A := Ruzsa.wholeA n;
+  let m := Ruzsa.seed (n + 1);
+  let I := Finset.Icc 1 ↑m;
+  A.card = n + 1 ∧
+    Ruzsa.plus A + Ruzsa.minus A ≤ 2 * ↑m ^ 2 ∧
+      ↑m ^ 3 ≤ 2 * Ruzsa.energy A ∧ I ⊆ A ∧ Ruzsa.plus A = Ruzsa.plus I ∧ Ruzsa.minus A = Ruzsa.minus I
+'Ruzsa.whole_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.whole_pos (n : ℕ) :
+  (Ruzsa.wholeA n).Nonempty ∧
+    0 < Ruzsa.energy (Ruzsa.wholeA n) ∧
+      0 < Ruzsa.wholeV n ∧ ↑(Ruzsa.wholeA n).card ^ 4 / Ruzsa.wholeV n = Ruzsa.energy (Ruzsa.wholeA n)
+'Ruzsa.whole_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.minus_nonneg.{u_1} {G : Type u_1} [AddCommGroup G] [DecidableEq G] {A : Finset G} (ha : A.Nonempty) :
+  0 ≤ Ruzsa.minus A
+'Ruzsa.minus_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.whole_small : Ruzsa.wholeV =o[Filter.atTop] fun n => ↑(n + 1) ^ 2
+'Ruzsa.whole_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ruzsa.totalRatio : ℕ → ℝ :=
+fun n => (Ruzsa.plus (Ruzsa.wholeA n) + Ruzsa.minus (Ruzsa.wholeA n)) * √(Ruzsa.wholeV n) / ↑(n + 1) ^ (5 / 2)
+'Ruzsa.totalRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.total_bound (n : ℕ) : 0 ≤ Ruzsa.totalRatio n ∧ Ruzsa.totalRatio n ≤ 3 * √(↑(Ruzsa.seed (n + 1)) / ↑(n + 1))
+'Ruzsa.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.whole_order : Ruzsa.totalRatio =O[Filter.atTop] fun n => √(↑(Ruzsa.seed (n + 1)) / ↑(n + 1))
+'Ruzsa.whole_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.whole_limit : Filter.Tendsto Ruzsa.totalRatio Filter.atTop (nhds 0)
+'Ruzsa.whole_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruzsa.whole_failure :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    Ruzsa.plus (Ruzsa.wholeA n) < ∑ j ∈ Finset.Icc 2 (n + 1), √(max (↑j ^ 3 / Ruzsa.wholeV n - 3 * ↑j + 2) 0) ∧
+      Ruzsa.minus (Ruzsa.wholeA n) < ∑ j ∈ Finset.Icc 2 (n + 1), 2 * √(max (↑j ^ 3 / Ruzsa.wholeV n - 2 * ↑j) 0)
+'Ruzsa.whole_failure' depends on axioms: [propext, Classical.choice, Quot.sound]

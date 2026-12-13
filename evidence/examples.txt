@@ -1,0 +1,5 @@
+q(0)^2 < T_0 - 3j + 2 for the interval example, 8 <= m <= 49
+interval then powers of 4: formula tested at 216 small stages
+exact counts by recurrence for m,k: 1000 10000
+E delta+ delta- floor-sum lower bound for W, twice that: 864658000 498501 997002 561400 1122800
+Both inequalities would fail with only the whole-set energy.

@@ -1,0 +1,390 @@
+\documentclass[10pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[unicode,hidelinks,pdfstartview={},pdfstartpage={},
+  pdfauthor={Discovery Lab},
+  pdftitle={On a Conjecture of Ruzsa on Sumset Deficits},
+  pdfsubject={Discovery Lab research manuscript, version 1.0.0},
+  pdfkeywords={Sumsets, difference sets, additive energy, Sidon sets}]{hyperref}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{DOI {\urlstyle{rm}\nolinkurl{#1}}}}
+\setlength{\textwidth}{31pc}
+\setlength{\textheight}{51.5pc}
+\calclayout
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfglyphtounicode
+\pdfgentounicode=1
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{mapsto}{007C}
+\pdfglyphtounicode{radicalbig}{221A}
+\pdfglyphtounicode{radicalBig}{221A}
+\pdfglyphtounicode{radicalbigg}{221A}
+\pdfglyphtounicode{ceilingleftbig}{2308}
+\pdfglyphtounicode{ceilingrightbig}{2309}
+\pdfglyphtounicode{ceilingleftBig}{2308}
+\pdfglyphtounicode{ceilingrightBig}{2309}
+\pdfglyphtounicode{vextendsingle}{007C}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Dp}{\Delta_+}
+\newcommand{\Dm}{\Delta_-}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Ruzsa}[2]{\href{https://annales-math.elte.hu/annales51-2008/Annales_Universitatis_Scientiarum_Budapestinensis_de_Rolando_Eotvos_nominatae_Sectio_Mathematica_2008_TOMUS_LI.pdf\#page=#1}{#2}}
+\title[Sumset deficits]{On a Conjecture of Ruzsa on Sumset Deficits}
+\author{Discovery Lab}
+\thanks{Discovery Lab is an independent project for AI-driven research under human supervision.}
+\subjclass[2020]{Primary 11B13}
+\date{December 13, 2026. Research manuscript, version 1.0.0.}
+\keywords{Sumsets, difference sets, additive energy, Sidon sets}
+\begin{document}
+
+\begin{abstract}
+How small can the difference set be if almost all unordered pairs have
+distinct sums? For a finite nonempty subset $A$ of an abelian group, put
+$k=|A|$,
+$D=|A-A|$ and $\Delta=k(k+1)/2-|A+A|$. We prove that
+$D\Delta^2\gg_\theta k^5$ whenever $D\le\theta k^2$ and
+$0<\theta<1/2$ is fixed. This proves a conjecture of Ruzsa.
+The cutoff $1/2$ is sharp even for integer sets. The proof bounds
+additive energy by the sum of the squares of the changes in the deficit
+under single deletions, up to a quadratic error. It also gives quantitative
+bounds for both deficits under an energy hypothesis on subsets.
+The results have been formalized in Lean~4.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+
+Let $A$ be a finite nonempty subset of an abelian group. Write
+\[
+ k=|A|,\qquad S=|A+A|,\qquad D=|A-A|,
+\]
+and, following Ruzsa \cite{R08}, put
+\[
+ \Dp(A)=\binom{k+1}{2}-S,\qquad \Dm(A)=k(k-1)+1-D.
+\]
+We allow equal summands and count differences in both directions,
+including zero. We omit $A$ from the notation when no confusion can arise.
+
+If $\Dp=0$, then $\Dm=0$. Indeed, two distinct ordered representations
+of a nonzero difference would give two distinct unordered representations
+of a sum. Yet Ruzsa \cite{R92} constructed integer sets satisfying
+$D+\Dp=O(k^{2-\varepsilon})$ for some $\varepsilon>0$,
+as well as sets with the analogous property for $S$ and $\Dm$.
+
+Ruzsa \cite[Conjecture 4.1]{R08} asked whether there is an absolute
+$c>0$ such that
+\begin{equation}\label{eq:question}
+ D<ck^2\quad\Longrightarrow\quad D\Dp^2\ge ck^5.
+\end{equation}
+He obtained $D\Dp^2\ge k^4/9$ for $D<k^2/2$ and sufficiently large $k$
+\cite[Statement 4.2]{R08}. Horv\'ath and Ruzsa \cite[Theorem 3]{HR}
+proved $D\Dp\gg_\theta k^3$ for $D<\theta k^2$, with $0<\theta<1/2$.
+We write $u_+=\max(u,0)$.
+
+\begin{theorem}\label{th:main}
+For $k\ge2$ we have
+\begin{equation}\label{eq:closed}
+ (D-1)\Dp^2\ \ge\ \frac{(k(k-1)-2(D-1))_+^3}{9(k-1)}.
+\end{equation}
+Consequently $D\Dp^2\gg_\theta k^5$ for every fixed $0<\theta<1/2$
+and $D\le\theta k^2$. In particular,
+\begin{equation}\label{eq:small}
+ D\le k^2/64\quad\Longrightarrow\quad D\Dp^2\ge 13k^5/512.
+\end{equation}
+\end{theorem}
+
+Thus $c=1/64$ works in \eqref{eq:question}. The restriction on $\theta$
+is necessary even with the strict hypothesis $D<k^2/2$. To see this,
+start with $\{\pm1,\pm3\}$ and successively adjoin the pairs
+$\pm10,\pm100,\ldots$ until $k=2m$ elements are present, with $m\ge2$.
+Initially the positive sums are $2,4,6$. At a stage with $2l$ elements,
+adjoining $\pm L$ gives exactly $2l+1$ new positive sums, namely the
+translates of the old elements by $L$ and the sum $2L$. They all exceed
+the previous maximum since $L$ exceeds three times the largest old element.
+Hence there are $m^2-1$ positive sums. By symmetry
+\[
+ D=S=k^2/2-1,\qquad \Dp=k/2+1,
+\]
+so $D\Dp^2/k^5\to0$. This is a variation on the symmetric example
+in the proof of \cite[Theorem 4.3]{R08}.
+
+For the opposite direction, Ruzsa \cite[Theorem 1.2]{R08} proved
+$S(\Dm^2+k^3/6)\ge k^5/20$. In particular, the exponent $5/3$
+in $\max(S,\Dm)\gg k^{5/3}$ is already in that paper.
+Horv\'ath and Ruzsa \cite[Theorem 2]{HR} extended the fifth-power bound
+for $S\Dm^2$ to $S<\theta k^2$ for every fixed $0<\theta<1/2$.
+We refine their count in Section~\ref{sec:diff}.
+
+Our approach follows the successive deletions of \cite{HR}. The difficulty
+on the sum side, noted on p.~137 of that paper, is that many collisions
+through a given element can involve a single partner. We count how
+these partners are shared between elements. The key estimate is
+Lemma~\ref{lem:links}. A related count in the integers occurs in
+Johnson \cite[Theorem 1]{J}, who uses triples of representations of a
+positive difference to bound the total multiplicity beyond two.
+
+\section{Repeated sums and deletion}\label{sec:sum}
+
+Let $B$ be a set of $j\ge1$ elements of the group. Write $r(d)$ for the
+number of $w\in B$ with $w+d\in B$ and put
+\[
+ \E(B)=\#\{(x,c,a,b)\in B^4:x+c=a+b\}=\sum_d r(d)^2.
+\]
+The equality follows by writing $x-a=b-c$. For $x,v\in B$, call $v$ a partner of $x$ if
+$x+v$ has another representation in $B$ as an unordered pair,
+with repetitions allowed. Let $N(x)$ be the set of these partners
+and $q(x)=|N(x)|$. It is possible that $x\in N(x)$.
+
+For $j\ge2$, deleting $x$ discards exactly $j$ unordered pairs. Their sums are
+distinct by cancellation. A sum survives precisely when the corresponding
+pair has another representation, since that representation cannot use $x$.
+Thus
+\begin{equation}\label{eq:exact}
+ \Dp(B)-\Dp(B\setminus\{x\})=q(x).
+\end{equation}
+This includes collisions between different doubles.
+
+\begin{lemma}\label{lem:links}
+For every $x\in B$,
+\begin{equation}\label{eq:root}
+ \sum_{y\in B\setminus\{x\}}(r(y-x)-2)_+
+ \le \sum_{v\in N(x)}(q(v)-1).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:square}
+ \sum_{x\in B}q(x)(q(x)-1)
+ \ge \sum_{d\ne0}r(d)(r(d)-2)_+
+ \ge \E(B)-3j^2+2j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $x$. On $B\setminus\{x\}$ join $w$ to $y$ if $w+y-x\in B$.
+This relation is symmetric. Count a loop as one neighbor, so that
+$d_y=r(y-x)-1$ is the degree of $y$. The excluded starting point is $x$.
+Let $c_w=|N(w)\cap N(x)|$. We claim that
+\begin{equation}\label{eq:edge}
+ w\sim y\quad\Longrightarrow\quad c_w\ge d_y-1.
+\end{equation}
+Indeed, for each other neighbor $z$ of $y$, put
+$u=w+y-x$ and $v=z+y-x$. We have
+\[
+ x+v=z+y,\qquad w+v=z+u.
+\]
+In the first equality $x$ is neither $z$ nor $y$. In the second,
+$w\ne z$ and $w=u$ would imply $x=y$. Thus both equalities exhibit
+distinct unordered pairs, and $v\in N(x)\cap N(w)$. The map $z\mapsto v$
+is injective. This proves \eqref{eq:edge}, including when $y=w$ or $y=z$.
+
+Sum over ordered adjacencies, taking each loop once. By \eqref{eq:edge},
+\[
+ \sum_{w:\,d_w>0}(c_w+1)
+   =\sum_{w\sim y}\frac{c_w+1}{d_w}
+   \ge\sum_{w\sim y}\frac{d_y}{d_w}
+   \ge\sum_y d_y .
+\]
+The last inequality pairs each ratio with its reciprocal. A loop
+contributes one and no isolated vertex occurs in a denominator.
+Subtracting the number of nonisolated vertices gives
+\[
+ \sum_y(d_y-1)_+\le\sum_{w\ne x}c_w
+       =\sum_{v\in N(x)}(q(v)-1),
+\]
+where the equality counts the partners of $v$ other than $x$.
+This is \eqref{eq:root}. Summing over $x$ proves the first inequality
+of \eqref{eq:square}. The second follows from $r(0)=j$ and
+$\sum_{d\ne0}r(d)=j(j-1)$.
+\end{proof}
+
+The partners on the right of \eqref{eq:root} matter. Write
+$T_x=\#\{(a,b,c)\in B^3:x+c=a+b\}$. One might try to bound
+$T_x-3j+2$ by $q(x)^2$ at each $x$. Take
+\[
+ B=\{0\}\cup\{m,m+1,\ldots,2m-1\}\cup\{3m-2,3m-1\},\qquad m\ge8 .
+\]
+At $x=0$ only the last two elements are partners. They have $m-1$
+and $m$ ordered representations, respectively, within the middle interval.
+Together with the $2j-1$ representations using zero, this gives
+$T_0-3j+2=m-3$, whereas $q(0)^2=4$.
+
+\subsection*{Proof of Theorem~\ref{th:main}}
+Put $h=D-1$. For every $B\subseteq A$ of size $j\ge2$, Cauchy--Schwarz
+on the nonzero differences gives
+\[
+ \E(B)\ge j^2+\frac{j^2(j-1)^2}{h}.
+\]
+By \eqref{eq:square}, some $x\in B$ satisfies
+\[
+ h q(x)^2\ge h\left(\E(B)/j-3j+2\right)
+       \ge (j-1)\big(j(j-1)-2h\big).
+\]
+Delete such a point and repeat down to a singleton. By \eqref{eq:exact},
+writing $u_j=j(j-1)-2h$, we obtain
+\begin{align*}
+ \sqrt h\,\Dp
+ &\ge\sum_{j=2}^k\sqrt{(j-1)(u_j)_+}\\
+ &\ge\frac1{2\sqrt{k-1}}\sum_{j=2}^k (u_j-u_{j-1})\sqrt{(u_j)_+}
+ \ge\frac{(u_k)_+^{3/2}}{3\sqrt{k-1}}.
+\end{align*}
+Indeed $u_j-u_{j-1}=2(j-1)$, and the right-endpoint sum dominates
+the integral of $\sqrt{u_+}$ from $u_1$ to $u_k$. This proves
+\eqref{eq:closed}.
+
+If $D\le\theta k^2$, then $u_k\ge (1-2\theta)k^2-k+2$, which proves
+the claimed bound for sufficiently large $k$. For the finitely many
+remaining sizes, $\Dp=0$ would force $D=k(k-1)+1>k^2/2$.
+Finally $D\ge k$, so $D\le k^2/64$ implies $k\ge64$ and
+$u_k\ge(61/64)k^2$. Now \eqref{eq:closed} gives \eqref{eq:small}
+since $(61/64)^3/9>13/512$.
+\hfill$\square$
+
+\section{Difference deficits and an energy hypothesis}\label{sec:diff}
+
+For differences the count at a single element suffices. We refine
+the argument leading to \cite[eq.~(3)]{HR} by retaining both orientations
+and counting their overlap. As before, $T_x$ counts ordered triples
+with $x+c=a+b$, so $\sum_x T_x=\E(B)$.
+
+\begin{lemma}\label{lem:diff}
+For $j\ge2$ and $x\in B$, put $p(x)=\Dm(B)-\Dm(B\setminus\{x\})$. Then
+\[
+ p(x)\ge 2\sqrt{(T_x-2j)_+}.
+\]
+\end{lemma}
+\begin{proof}
+Write $C=B\setminus\{x\}$, $H=C-C$ and $U=x-C$. Set
+$i=|U\cap H|$ and $t=|(U\cap(-U))\setminus H|$.
+Since $H=-H$, the number of differences lost is
+$2(j-1-i)-t$. Hence $p(x)=2i+t$, also when some nonzero differences
+are their own negatives.
+
+Discard the $2j-1$ triples with $a=x$ or $b=x$. For those remaining,
+if $c\in C$, then $x-a=b-c$ and $x-b=a-c$ both lie in $H$.
+If $c=x$, the two differences are negatives of each other, and hence
+either both belong to $H$ or both lie outside it. Across both cases,
+at most $i^2$ triples have both differences in $H$, since $a,b$
+determine $c$. In the outside case $x-a$ is one of the $t$
+elements counted above and determines $b$ as well. Therefore
+\[
+ T_x-(2j-1)\le i^2+t,\qquad
+ p(x)^2/4-(T_x-2j)\ge it+(t/2-1)^2\ge0 .\qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{th:energy}
+Suppose $V>0$ satisfies $\E(B)\ge |B|^4/V$ for every nonempty
+$B\subseteq A$. One may always take $V=\min(S,D)$. Then
+\begin{equation}\label{eq:layers}
+ \Dp\ge\sum_{j=2}^k\ceil{\sqrt{(j^3/V-3j+2)_+}},\qquad
+ \Dm\ge\sum_{j=2}^k\ceil{2\sqrt{(j^3/V-2j)_+}} .
+\end{equation}
+Along any sequence of such pairs $(A,V)$ with $k\to\infty$ and $V=o(k^2)$,
+\begin{equation}\label{eq:lim}
+ \liminf\frac{\Dp\sqrt V}{k^{5/2}}\ge\frac25,\qquad
+ \liminf\frac{\Dm\sqrt V}{k^{5/2}}\ge\frac45 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $|B|=j$, the ordered sum and difference multiplicities each
+have sum $j^2$ and sum of squares $\E(B)$. Their support sizes
+are at most $S$ and $D$, respectively. This proves the assertion
+about $\min(S,D)$ by Cauchy--Schwarz.
+
+By \eqref{eq:square} we can choose a point with
+$q(x)^2\ge j^3/V-3j+2$. For the other estimate choose a point with
+$T_x\ge\E(B)/j$ and use Lemma~\ref{lem:diff}. In each case the actual
+decrease is a nonnegative integer, so we may round up at every step.
+The two deletion sequences may differ. Each ends at a singleton,
+where both deficits vanish. This gives \eqref{eq:layers}.
+
+For fixed $0<\eta<1$ and $\eta k\le j\le k$, the two lower bounds
+before rounding are uniformly asymptotic to $j^{3/2}/\sqrt V$ and
+$2j^{3/2}/\sqrt V$, respectively. Summing, normalizing and letting
+$\eta\downarrow0$ proves \eqref{eq:lim}, since
+$\int_0^1 t^{3/2}\,dt=2/5$.
+\end{proof}
+
+Taking $V=S$ gives a companion to \eqref{eq:closed},
+\[
+ S\Dm^2\ge\frac{4(k^2-2S)_+^3}{9k}.
+\]
+Indeed, put $v_j=j^2-2S$ in the second bound of \eqref{eq:layers}.
+Since $v_j-v_{j-1}\le2j$, the same right-endpoint sum gives
+$\sqrt S\,\Dm\ge k^{-1/2}\int_{v_1}^{v_k}\sqrt{v_+}\,dv$.
+
+\subsection*{Why subsets matter}
+It does not suffice to assume the energy bound for $A$ alone.
+Let $m=\lfloor k^{3/4}\rfloor$ and start with the integers $1,\ldots,m$.
+Until the set has size $k$, adjoin an integer greater than three times
+the current largest element. At each step all new sums are distinct
+and exceed all old sums. The same holds for the new positive differences.
+Thus both deficits remain $O(m^2)$. The initial interval alone gives
+$\E(A)\ge m^4/(2m-1)$. Consequently $V=k^4/\E(A)=o(k^2)$, yet
+\[
+ \frac{(\Dp+\Dm)\sqrt V}{k^{5/2}}=O\big(\sqrt{m/k}\big)\longrightarrow0.
+\]
+
+\subsection*{An application to sums of images}
+Let $P,Q:G^r\to H$ be injective homomorphisms of abelian groups,
+$r\ge1$. For finite nonempty $A\subseteq G$, Theorem~\ref{th:energy} applies with
+\[
+ V=|P(A^r)+Q(A^r)|^{1/r}.
+\]
+Indeed, for $B\subseteq A$ write $R(z)=\prod_{\nu=1}^r r_B(z_\nu)$,
+where $r_B$ counts ordered differences in $B$. Two inputs in
+$B^r\times B^r$ give the same output precisely when their coordinate
+differences satisfy $Pz=-Qw$. Each $z$ matches at most one $w$ and
+conversely. Thus Cauchy--Schwarz bounds the number of collisions above by
+$\sum_z R(z)^2=\E(B)^r$ and below by $|B|^{4r}/V^r$.
+This covers nonsingular integer matrices on $\mathbb Z^r$.
+
+\subsection*{Constants and scope}
+For $S=o(k^2)$, summing the one-step estimate of \cite[eq.~(3)]{HR}
+over its positive range already gives $2/5$ as a lower bound for
+$\liminf \Dm\sqrt S/k^{5/2}$. Counting the overlap in
+Lemma~\ref{lem:diff} doubles this bound, giving
+$S\Dm^2\ge(16/25-o(1))k^5$. For $D=o(k^2)$, the first
+inequality of \eqref{eq:lim} gives
+$D\Dp^2\ge(4/25-o(1))k^5$. It also follows from Theorem~\ref{th:main}
+that $\max(D,\Dp)\gg k^{5/3}$ without any restriction on $D$.
+These estimates do not settle whether this order can be attained
+or whether the constants in \eqref{eq:lim} are best possible. The comparison
+$\Dp\ll\Dm^{4/3}$ asked for in \cite[Conjecture 1.3]{R08} is a separate
+question.
+
+\subsection*{Formal verification}
+The accompanying Lean~4.19.0 project proves Theorems~\ref{th:main}
+and~\ref{th:energy}, Lemmas~\ref{lem:links} and~\ref{lem:diff}, and
+\eqref{eq:question} with $c=1/64$ (\texttt{Ruzsa.ruzsa\_2008}).
+It covers the corollaries, the three counterexamples and the applications
+to homomorphisms and integer matrices.
+Algebraic estimates replace integration. We assume the recurrence
+in \cite[eq.~(3)]{HR} for the comparison only. We did not formalize
+the cited historical results. See \texttt{STATUS.md} for the theorem map
+and \texttt{REPRODUCE.md} for the audit and finite checks.
+
+\subsection*{Research contributions}
+The shared-partner argument and the application to images grew out of
+Discovery Lab's work on additive bases. Codex developed the proofs,
+searched the literature, wrote the paper and Lean code, and conducted
+internal AI reviews. \mbox{ChatGPT} helped coordinate the research and reviewed
+the formalization report. The human project lead set the goals and
+supervised research and verification. The paper awaits human peer review.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
