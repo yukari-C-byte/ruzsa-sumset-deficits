@@ -1,6 +1,8 @@
 # On a Conjecture of Ruzsa on Sumset Deficits
 
-**Discovery Lab** · Research manuscript [v1.0.0](RELEASE.md) · 13 December 2026
+**Discovery Lab** · Research manuscript · [v1.0.1](https://github.com/yukari-C-byte/ruzsa-sumset-deficits/releases/tag/v1.0.1) · 16 December 2026
+
+[Download PDF](https://github.com/yukari-C-byte/ruzsa-sumset-deficits/releases/download/v1.0.1/ruzsa-sumset-deficits.pdf) · [Complete source ZIP](https://github.com/yukari-C-byte/ruzsa-sumset-deficits/releases/download/v1.0.1/ruzsa-sumset-deficits-v1.0.1.zip) · [Checksums](https://github.com/yukari-C-byte/ruzsa-sumset-deficits/releases/download/v1.0.1/SHA256SUMS-release.txt)
 
 [Paper (PDF)](paper/ruzsa-sumset-deficits.pdf) · [LaTeX](paper/main.tex) · [Theorems in Lean](STATUS.md) · [Reproduce the checks](REPRODUCE.md) · [Citation](CITATION.md)
 
@@ -57,8 +59,6 @@ The [reproduction guide](REPRODUCE.md) includes installation, the separate clean
 
 ## Research and review
 
-Discovery Lab is an independent experimental research project exploring AI-driven scientific discovery under human supervision. Discovery Lab is unaffiliated with OpenAI. This work is not an official OpenAI publication.
-
-Codex developed the proofs and Lean formalization and carried out internal reviews. ChatGPT helped coordinate the research and reviewed the formalization report. The human project lead supervised research and verification. The paper awaits human peer review. Independent checks of the arguments, definitions and correspondence with Lean are welcome through the repository's issue tracker.
+Under human supervision, Codex developed the proofs and Lean formalization, wrote the manuscript and verification programs, and conducted internal reviews. ChatGPT reviewed the formalization report. The manuscript has not undergone formal human peer review.
 
 [Contributions and sources](CREDITS.md) · [Bibliography](paper/references.bib) · [Version record](VERSION.json) · [Licenses](LICENSE.md)

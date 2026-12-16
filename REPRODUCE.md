@@ -62,7 +62,7 @@ Use TeX Live with pdfLaTeX, BibTeX, `amsart`, `amsplain`, Latin Modern, AMS font
 python -B paper/build.py
 ```
 
-The recorded build used TeX Live 2024, pdfTeX 1.40.26 and BibTeX 0.99d. The PDF timestamp is fixed at the manuscript date, 13 December 2026, 00:00 UTC. It does not record the time of publication. Other TeX installations can give different bytes. To retain a local PDF and logs without overwriting the supplied file, run
+The recorded build used TeX Live 2024, pdfTeX 1.40.26 and BibTeX 0.99d. The PDF timestamp is fixed at the first edition’s build date, 13 December 2026, 00:00 UTC. It does not record the time of publication. Other TeX installations can give different bytes. To retain a local PDF and logs without overwriting the supplied file, run
 
 ```sh
 python -B paper/build.py --output .runs/paper.pdf --logs .runs/tex

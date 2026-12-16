@@ -5,7 +5,7 @@
 \usepackage[unicode,hidelinks,pdfstartview={},pdfstartpage={},
   pdfauthor={Discovery Lab},
   pdftitle={On a Conjecture of Ruzsa on Sumset Deficits},
-  pdfsubject={Discovery Lab research manuscript, version 1.0.0},
+  pdfsubject={Discovery Lab research manuscript, version 1.0.1},
   pdfkeywords={Sumsets, difference sets, additive energy, Sidon sets}]{hyperref}
 \newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{DOI {\urlstyle{rm}\nolinkurl{#1}}}}
 \setlength{\textwidth}{31pc}
@@ -43,9 +43,8 @@
 \newcommand{\Ruzsa}[2]{\href{https://annales-math.elte.hu/annales51-2008/Annales_Universitatis_Scientiarum_Budapestinensis_de_Rolando_Eotvos_nominatae_Sectio_Mathematica_2008_TOMUS_LI.pdf\#page=#1}{#2}}
 \title[Sumset deficits]{On a Conjecture of Ruzsa on Sumset Deficits}
 \author{Discovery Lab}
-\thanks{Discovery Lab is an independent project for AI-driven research under human supervision.}
 \subjclass[2020]{Primary 11B13}
-\date{December 13, 2026. Research manuscript, version 1.0.0.}
+\date{December 16, 2026. Research manuscript, version 1.0.1.}
 \keywords{Sumsets, difference sets, additive energy, Sidon sets}
 \begin{document}
 
@@ -60,7 +59,8 @@ The cutoff $1/2$ is sharp even for integer sets. The proof bounds
 additive energy by the sum of the squares of the changes in the deficit
 under single deletions, up to a quadratic error. It also gives quantitative
 bounds for both deficits under an energy hypothesis on subsets.
-The results have been formalized in Lean~4.
+The main theorems and the example showing sharpness have been
+formalized in Lean~4.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -121,9 +121,9 @@ Hence there are $m^2-1$ positive sums. By symmetry
 so $D\Dp^2/k^5\to0$. This is a variation on the symmetric example
 in the proof of \cite[Theorem 4.3]{R08}.
 
-For the opposite direction, Ruzsa \cite[Theorem 1.2]{R08} proved
+For the difference deficit, Ruzsa \cite[Theorem 1.2]{R08} proved
 $S(\Dm^2+k^3/6)\ge k^5/20$. In particular, the exponent $5/3$
-in $\max(S,\Dm)\gg k^{5/3}$ is already in that paper.
+in $\max(S,\Dm)\gg k^{5/3}$ already follows from his bound.
 Horv\'ath and Ruzsa \cite[Theorem 2]{HR} extended the fifth-power bound
 for $S\Dm^2$ to $S<\theta k^2$ for every fixed $0<\theta<1/2$.
 We refine their count in Section~\ref{sec:diff}.
@@ -209,9 +209,10 @@ of \eqref{eq:square}. The second follows from $r(0)=j$ and
 $\sum_{d\ne0}r(d)=j(j-1)$.
 \end{proof}
 
-The partners on the right of \eqref{eq:root} matter. Write
+To see why we sum over partners in \eqref{eq:root}, write
 $T_x=\#\{(a,b,c)\in B^3:x+c=a+b\}$. One might try to bound
-$T_x-3j+2$ by $q(x)^2$ at each $x$. Take
+$T_x-3j+2$ by $q(x)^2$ at each $x$. The following example rules this out.
+Take
 \[
  B=\{0\}\cup\{m,m+1,\ldots,2m-1\}\cup\{3m-2,3m-1\},\qquad m\ge8 .
 \]
@@ -372,18 +373,20 @@ and~\ref{th:energy}, Lemmas~\ref{lem:links} and~\ref{lem:diff}, and
 \eqref{eq:question} with $c=1/64$ (\texttt{Ruzsa.ruzsa\_2008}).
 It covers the corollaries, the three counterexamples and the applications
 to homomorphisms and integer matrices.
-Algebraic estimates replace integration. We assume the recurrence
-in \cite[eq.~(3)]{HR} for the comparison only. We did not formalize
-the cited historical results. See \texttt{STATUS.md} for the theorem map
+The formal proofs use algebraic estimates in place of integration.
+Only the comparison with Horv\'ath and Ruzsa takes their recurrence
+\cite[eq.~(3)]{HR} as a hypothesis. Neither main theorem depends on it.
+The formalization does not include proofs of the cited historical results.
+See \texttt{STATUS.md} for the theorem map
 and \texttt{REPRODUCE.md} for the audit and finite checks.
 
 \subsection*{Research contributions}
-The shared-partner argument and the application to images grew out of
-Discovery Lab's work on additive bases. Codex developed the proofs,
-searched the literature, wrote the paper and Lean code, and conducted
-internal AI reviews. \mbox{ChatGPT} helped coordinate the research and reviewed
-the formalization report. The human project lead set the goals and
-supervised research and verification. The paper awaits human peer review.
+The shared-partner argument and the application to sums of images
+grew out of Discovery Lab's work on additive bases.
+Under human supervision, Codex developed the proofs and Lean
+formalization, wrote the paper and verification programs, and conducted
+internal reviews. ChatGPT reviewed the formalization report.
+The manuscript has not undergone formal human peer review.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

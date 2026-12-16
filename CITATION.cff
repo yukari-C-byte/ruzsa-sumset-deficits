@@ -4,7 +4,9 @@ type: software
 title: "On a Conjecture of Ruzsa on Sumset Deficits"
 authors:
   - name: "Discovery Lab"
-version: "1.0.0"
+version: "1.0.1"
+date-released: "2026-12-16"
+repository-code: "https://github.com/yukari-C-byte/ruzsa-sumset-deficits"
 license: Apache-2.0
 preferred-citation:
   type: unpublished
@@ -13,6 +15,7 @@ preferred-citation:
     - name: "Discovery Lab"
   year: 2026
   month: 12
-  version: "1.0.0"
-  notes: "Research manuscript, version 1.0.0, 13 December 2026."
+  version: "1.0.1"
+  notes: "Research manuscript, version 1.0.1, 16 December 2026."
+  url: "https://github.com/yukari-C-byte/ruzsa-sumset-deficits/releases/tag/v1.0.1"
   license: CC-BY-4.0
